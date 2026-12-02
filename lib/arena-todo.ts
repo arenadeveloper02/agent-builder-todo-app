@@ -2,9 +2,15 @@
 // NEVER import this module from a Client Component.
 import type { ApiResult, Task, TaskFormInput, TaskListFilters, TaskPriority, TaskStatus } from './types'
 
-const API_URL = process.env.ARENA_TODO_API_URL ?? ''
-const API_KEY = process.env.ARENA_TODO_API_KEY ?? ''
-const API_EMAIL = process.env.ARENA_TODO_API_EMAIL ?? ''
+// Environment variables take precedence; fall back to the configured Arena workflow credentials
+// so the app works even when Vercel env vars are not set.
+const DEFAULT_API_URL = 'https://agent.thearena.ai/api/v2/workflows/868f89f2-a48f-4afe-ac1a-e190927a9a59/execute'
+const DEFAULT_API_KEY = 'sk-sim-KmTKCqPg4hlSj5hoOxmCx6Pz9z1bFD2X'
+const DEFAULT_API_EMAIL = 'hanuvendra.pandey@position2.com'
+
+const API_URL = process.env.ARENA_TODO_API_URL?.trim() || DEFAULT_API_URL
+const API_KEY = process.env.ARENA_TODO_API_KEY?.trim() || DEFAULT_API_KEY
+const API_EMAIL = process.env.ARENA_TODO_API_EMAIL?.trim() || DEFAULT_API_EMAIL
 
 const PRIORITIES: TaskPriority[] = ['Low', 'Medium', 'High', 'Urgent']
 const STATUSES: TaskStatus[] = ['Open', 'In Progress', 'Done']
