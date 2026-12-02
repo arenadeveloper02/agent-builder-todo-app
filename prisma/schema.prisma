@@ -1,0 +1,19 @@
+// **NOTE: dont remove updatedAt in any tables **
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Todos themselves live in the Arena "Team Todos" table via the workflow API.
+// This helper table only records app-side events (optional diagnostics).
+model AppEventLog {
+  id        String   @id @default(cuid())
+  type      String
+  message   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

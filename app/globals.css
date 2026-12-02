@@ -1,0 +1,31 @@
+@import './arena-ds-tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: var(--ds-surface-subtle);
+  color: var(--ds-text-primary);
+}
+
+@layer components {
+  .ds-input {
+    @apply h-10 w-full rounded-xl border border-grey-200 bg-white px-3 text-sm text-grey-900 transition-colors duration-100 placeholder:text-grey-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30;
+  }
+  .ds-label {
+    @apply mb-1 block text-xs font-medium tracking-wide text-grey-700;
+  }
+  .ds-btn-primary {
+    @apply inline-flex h-10 items-center justify-center rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors duration-100 hover:bg-brand-700 active:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-600/30 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .ds-btn-secondary {
+    @apply inline-flex h-10 items-center justify-center rounded-xl border border-grey-200 bg-white px-4 text-sm font-medium text-grey-700 transition-colors duration-100 hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-brand-600/30 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .ds-btn-danger {
+    @apply inline-flex h-10 items-center justify-center rounded-xl bg-error-600 px-4 text-sm font-medium text-white transition-colors duration-100 hover:bg-error-700 focus:outline-none focus:ring-2 focus:ring-error-600/30 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .ds-chip {
+    @apply inline-flex h-8 items-center justify-center rounded-full border border-grey-200 bg-white px-3 text-xs font-medium text-grey-700 transition-colors duration-100 hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-brand-600/30;
+  }
+}
