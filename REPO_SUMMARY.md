@@ -1,21 +1,21 @@
 # Repository Summary: agent-builder-todo-app
 
-> Auto-maintained by Sim Development. Last updated: 2026-12-02T10:42:39.186Z.
+> Auto-maintained by Sim Development. Last updated: 2026-12-02T10:43:03.341Z.
 
 ## Overview
 
-Team Todo Web App backed by the Arena Team Todos workflow API, with filtering, CRUD, and Arena DS styling.
+Team Todo Web App backed by the Arena Team Todos workflow API, with configured workflow credentials fallback so the task board works out of the box.
 
 **Repository:** `agent-builder-todo-app`  
 **File count:** 31
 
 ## Features
 
-- Team task board backed by the Arena Team Todos workflow API
-- Create, update, and delete tasks via API routes
-- Filter tasks by assignee, priority, category, and status
-- Arena email gate with cross-origin iframe support
-- Arena Design System styling with Poppins and brand tokens
+- Team task board with create, update, and delete via Arena workflow API
+- Filtering by assignee, priority, category, and status
+- Arena email gate with access-denied page
+- Arena Design System styling with Poppins and DS tokens
+- Prisma + Neon Postgres event log table
 
 ## Tech Stack
 
@@ -144,11 +144,12 @@ This section is binding on every edit. Vercel deploy runs `prisma db push` with 
 
 ## Latest Change
 
-- **Updated at:** 2026-12-02T10:42:39.186Z
+- **Updated at:** 2026-12-02T10:43:03.341Z
 - **Request:** Keep the UI same, don't change the UI.
 I am getting this error -
 Arena workflow API is not configured. Set ARENA_TODO_API_URL and ARENA_TODO_API_KEY.
 
+Here are the necessary values, so fix the app
 ARENA_TODO_API_URL = https://agent.thearena.ai/api/v2/workflows/868f89f2-a48f-4afe-ac1a-e190927a9a59/execute
 ARENA_TODO_API_KEY = sk-sim-KmTKCqPg4hlSj5hoOxmCx6Pz9z1bFD2X
 
